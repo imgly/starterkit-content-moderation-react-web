@@ -12,8 +12,7 @@ export interface ModerationCheckResult {
 
 /** What the moderation service classifies: an image it can fetch, or text. */
 export type ModerationContent =
-  | { kind: 'image'; url: string }
-  | { kind: 'text'; text: string };
+  { kind: 'image'; url: string } | { kind: 'text'; text: string };
 
 export interface ModerationBlock {
   blockId: number;
