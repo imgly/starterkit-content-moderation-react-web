@@ -12,7 +12,7 @@ import type { ModerationState } from './types';
 export function percentageToState(percentage: number): ModerationState {
   if (percentage > 0.8) {
     return 'failed';
-  } else if (percentage > 0.4) {
+  } else if (percentage > 0.3) {
     return 'warning';
   } else {
     return 'success';
@@ -27,6 +27,7 @@ export function getImageUrl(
   blockId: number
 ): string | null {
   const imageFill = engine.block.getFill(blockId);
+  if (imageFill == null) return null;
   const fillImageURI = engine.block.getString(
     imageFill,
     'fill/image/imageFileURI'
